@@ -29,10 +29,16 @@ export const CourseContextProvider = ({ children }) => {
   }
 
   async function fetchMyCourse() {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      setMyCourse([]);
+      return;
+    }
+
     try {
       const { data } = await axios.get(`${server}/api/mycourse`, {
         headers: {
-          token: localStorage.getItem("token"),
+          token,
         },
       });
 
