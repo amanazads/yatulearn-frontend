@@ -39,10 +39,10 @@ const CourseDescription = ({ user }) => {
     );
 
     const options = {
-      key: "rzp_test_yOMeMyaj2wlvTt", // Enter the Key ID generated from the Dashboard
-      amount: order.id, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+      key: import.meta.env.VITE_RAZORPAY_KEY || "rzp_test_wnE0Q23rs4HfTe",
+      amount: order.amount, // amount in paise from backend
       currency: "INR",
-      name: "E learning", //your business name
+      name: "YATU Learn",
       description: "Learn with us",
       order_id: order.id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
 
@@ -72,7 +72,7 @@ const CourseDescription = ({ user }) => {
           setLoading(false);
           navigate(`/payment-success/${razorpay_payment_id}`);
         } catch (error) {
-          toast.error(error.response.data.message);
+          toast.error(error.response?.data?.message || "Payment verification failed.");
           setLoading(false);
         }
       },

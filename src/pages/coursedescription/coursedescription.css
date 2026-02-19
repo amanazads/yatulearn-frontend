@@ -1,5 +1,5 @@
 .course-description{
-    padding: 80px 0;
+    padding: 80px 16px;
     text-align: center;
     min-height: 55vh;
 
@@ -40,5 +40,29 @@
             max-width: 800px;
             margin: 0 auto;
         }
+    }
+}
+
+@media (max-width: 600px) {
+    .course-description {
+        padding: 70px 12px 40px;
+    }
+
+    .course-description .course-header {
+        flex-direction: column;
+    }
+
+    .course-description .course-header .course-image {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+    }
+
+    .course-description .course-header .course-info {
+        text-align: center;
+    }
+
+    .course-description .course-header .course-info h2 {
+        font-size: 20px;
     }
 }

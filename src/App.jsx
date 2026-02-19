@@ -91,16 +91,16 @@ const App = () => {
 
             <Route
               path="/admin/dashboard"
-              element={isAuth ? <AdminDashbord user={user} /> : <Login />}
+              element={isAuth && user?.role === "admin" ? <AdminDashbord user={user} /> : <Login />}
             />
 
             <Route
               path="/admin/course"
-              element={isAuth ? <AdminCourses user={user} /> : <Login />}
+              element={isAuth && user?.role === "admin" ? <AdminCourses user={user} /> : <Login />}
             />
             <Route
               path="/admin/users"
-              element={isAuth ? <AdminUsers user={user} /> : <Login />}
+              element={isAuth && user?.role === "admin" ? <AdminUsers user={user} /> : <Login />}
             />
           </Routes>
           <Footer />
