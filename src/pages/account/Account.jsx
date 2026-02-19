@@ -11,8 +11,8 @@ const Account = ({ user }) => {
   const navigate = useNavigate();
 
   const logoutHandler = () => {
-    localStorage.clear();
-    setUser([]);
+    localStorage.removeItem("token");
+    setUser(null);
     setIsAuth(false);
     toast.success("Logged Out");
     navigate("/login");

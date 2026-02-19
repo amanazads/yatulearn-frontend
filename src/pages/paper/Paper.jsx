@@ -16,7 +16,7 @@ const Paper = () => {
             <h3>
               Computer <br /> Science
             </h3>
-            <div class="sem1-cse-links">
+            <div className="sem1-cse-links">
               <a href="https://drive.google.com/drive/folders/1VueruaZ1uJxCii2_D0EBAa4WmOCRirB9?usp=drive_link">
                 <button>Mst1</button>
               </a>
@@ -261,7 +261,7 @@ const Paper = () => {
                 Communication
               </h3>
               <div className="sem1-cse-links">
-                <a href="/construction]">
+                <a href="/construction">
                   <button>Mst1</button>
                 </a>
                 <a href="/construction">
@@ -329,7 +329,7 @@ const Paper = () => {
             </div>
             <div className="sem1-cse">
               <h3>
-                Electrincs <br /> Communication
+                Electronics <br /> Communication
               </h3>
               <div className="sem1-cse-links">
                 <a href="/construction">
