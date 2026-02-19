@@ -89,7 +89,11 @@ export const UserContextProvider = ({ children }) => {
   }
 
   useEffect(() => {
-    fetchUser();
+    if (localStorage.getItem("token")) {
+      fetchUser();
+    } else {
+      setLoading(false);
+    }
   }, []);
   return (
     <UserContext.Provider
