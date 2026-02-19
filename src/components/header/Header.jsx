@@ -18,7 +18,6 @@ const Header = ({ isAuth }) => {
           <Link to="/">Home</Link>
           <Link to="/courses">Courses</Link>
           <Link to="/paper">Paper</Link>
-          <Link to="/notes">Notes</Link>
           <Link to="/about">About</Link>
           {isAuth ? <Link to="/account">Account</Link> : <Link to="/login">Login</Link>}
         </nav>
@@ -33,7 +32,6 @@ const Header = ({ isAuth }) => {
           <Link to="/" onClick={closeMenu}>Home</Link>
           <Link to="/courses" onClick={closeMenu}>Courses</Link>
           <Link to="/paper" onClick={closeMenu}>Paper</Link>
-          <Link to="/notes" onClick={closeMenu}>Notes</Link>
           <Link to="/about" onClick={closeMenu}>About</Link>
           {isAuth ? (
             <Link to="/account" onClick={closeMenu}>Account</Link>

@@ -6,7 +6,7 @@ import toast, { Toaster } from "react-hot-toast";
 const UserContext = createContext();
 
 export const UserContextProvider = ({ children }) => {
-  const [user, setUser] = useState([]);
+  const [user, setUser] = useState(null);
   const [isAuth, setIsAuth] = useState(false);
   const [btnLoading, setBtnLoading] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -29,7 +29,7 @@ export const UserContextProvider = ({ children }) => {
     } catch (error) {
       setBtnLoading(false);
       setIsAuth(false);
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Login failed. Please try again.");
     }
   }
 
@@ -48,7 +48,7 @@ export const UserContextProvider = ({ children }) => {
       navigate("/verify");
     } catch (error) {
       setBtnLoading(false);
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Registration failed. Please try again.");
     }
   }
 
@@ -63,26 +63,19 @@ export const UserContextProvider = ({ children }) => {
 
       toast.success(data.message);
       navigate("/login");
-      localStorage.clear();
+      localStorage.removeItem("activationToken");
       setBtnLoading(false);
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "OTP verification failed. Please try again.");
       setBtnLoading(false);
     }
   }
 
   async function fetchUser() {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      setIsAuth(false);
-      setLoading(false);
-      return;
-    }
-
     try {
       const { data } = await axios.get(`${server}/api/user/me`, {
         headers: {
-          token,
+          token: localStorage.getItem("token"),
         },
       });
 
@@ -91,7 +84,6 @@ export const UserContextProvider = ({ children }) => {
       setLoading(false);
     } catch (error) {
       console.log(error);
-      setIsAuth(false);
       setLoading(false);
     }
   }

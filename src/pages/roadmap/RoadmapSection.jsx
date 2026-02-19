@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import api from "./api"; // use Axios instance
+import api from "./api";
 import "./roadmapsection.css";
 
 const RoadmapSection = () => {
@@ -15,11 +15,14 @@ const RoadmapSection = () => {
     setRoadmap([]);
 
     try {
-      const { data } = await api.post("/roadmap", { skill }); // use api instance
-      setRoadmap(data.roadmap || []); // default to empty array
+      const { data } = await api.post("/roadmap", { skill });
+      setRoadmap(data.roadmap || []);
     } catch (err) {
       console.error("Error generating roadmap:", err);
-      setError(err.response?.data?.message || "Something went wrong. Try again.");
+      setError(
+        err.response?.data?.message ||
+          "Something went wrong. Please try again later."
+      );
     } finally {
       setLoading(false);
     }
@@ -48,7 +51,7 @@ const RoadmapSection = () => {
 
       {error && <p className="error">{error}</p>}
 
-      {roadmap.length > 0 && (
+      {roadmap.length > 0 ? (
         <div className="roadmap-cards-container">
           {roadmap.map((item, index) => (
             <div className="roadmap-card" key={index}>
@@ -71,6 +74,8 @@ const RoadmapSection = () => {
             </div>
           ))}
         </div>
+      ) : (
+        !loading && <p>No roadmap yet. Enter a skill to generate one.</p>
       )}
     </div>
   );

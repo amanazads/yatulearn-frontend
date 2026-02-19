@@ -17,7 +17,7 @@ const Verify = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    await verifyOtp(Number(otp), navigate);
+    await verifyOtp(otp, navigate);
   };
   return (
     <div className="auth-page">
@@ -35,7 +35,6 @@ const Verify = () => {
             sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
             onChange={onChange}
           />
-          ,
           {show && (
             <button type="submit" disabled={btnLoading} className="common-btn">
               {btnLoading ? "Please Wait..." : "Verify"}

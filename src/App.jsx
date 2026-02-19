@@ -26,7 +26,6 @@ import Paper from "./pages/paper/Paper";
 import Construction from "./pages/construction/Construction";
 import WebDev from "./pages/explorecontent/WebDev";
 import DSA from "./pages/explorecontent/DSA";
-import Notes from "./pages/notes/Notes";
 
 const App = () => {
   const { isAuth, user, loading } = UserData();
@@ -42,7 +41,7 @@ const App = () => {
             <Route path="/about" element={<About />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/paper" element={isAuth ? <Paper /> : <Login />} />
-            <Route path="/notes" element={isAuth ? <Notes /> : <Login />} />
+
             <Route path="/webdev" element={isAuth ? <WebDev /> : <Login />} />
             <Route path="/dsa" element={isAuth ? <DSA /> : <Login />} />
 

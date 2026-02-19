@@ -29,16 +29,10 @@ export const CourseContextProvider = ({ children }) => {
   }
 
   async function fetchMyCourse() {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      setMyCourse([]);
-      return;
-    }
-
     try {
       const { data } = await axios.get(`${server}/api/mycourse`, {
         headers: {
-          token,
+          token: localStorage.getItem("token"),
         },
       });
 
@@ -50,7 +44,9 @@ export const CourseContextProvider = ({ children }) => {
 
   useEffect(() => {
     fetchCourses();
-    fetchMyCourse();
+    if (localStorage.getItem("token")) {
+      fetchMyCourse();
+    }
   }, []);
   return (
     <CourseContext.Provider
