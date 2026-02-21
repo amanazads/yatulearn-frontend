@@ -83,7 +83,10 @@ export const UserContextProvider = ({ children }) => {
       setUser(data.user);
       setLoading(false);
     } catch (error) {
-      console.log(error);
+      // If token is expired/invalid, clear it so we don't keep hitting 401
+      if (error.response?.status === 401) {
+        localStorage.removeItem("token");
+      }
       setLoading(false);
     }
   }
